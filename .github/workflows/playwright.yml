@@ -1,0 +1,24 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+    - name: Build project
+      run: dotnet build --configuration Release
+    - name: Install Playwright Browsers
+      run: pwsh bin/Release/net*/playwright.ps1 install --with-deps chromium
+    - name: Run Playwright Tests
+      run: dotnet test --configuration Release -- Playwright.BrowserName=chromium
