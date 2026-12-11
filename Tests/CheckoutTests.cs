@@ -27,12 +27,13 @@ public class CheckoutTests : PageTest
     [Test]
     public async Task AddItemToCart_ShouldUpdateCartBadgeCount()
     {
-   
+  
         await _inventoryPage.AddBackpackToCartAsync();
         await Expect(_inventoryPage.CartBadge).ToHaveTextAsync("1");
 
         await _inventoryPage.GoToCartAsync();
-        await Expect(Page.Locator(".inventory_item_name")).ToHaveTextAsync("Sauce Labs Backpack");
+        await Expect(Page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex("cart.html"));
+        await Expect(Page.Locator(".cart_item .inventory_item_name")).ToHaveTextAsync("Sauce Labs Backpack");
 
     }
 
