@@ -21,6 +21,7 @@ public class CheckoutTests : PageTest
 
         await _loginPage.GotoAsync();
         await _loginPage.LoginAsync("standard_user", "secret_sauce");
+        await Expect(Page).ToHaveURLAsync(new System.Text.RegularExpressions.Regex("inventory.html"));
     }
 
     [Test]
